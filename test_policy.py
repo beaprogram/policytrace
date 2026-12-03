@@ -9,7 +9,7 @@ import json
 
 from app import Handler
 from evaluate import evaluate
-from policy import answer
+from policy import BrowserLibrary, answer
 
 
 class PolicyTests(TestCase):
@@ -25,6 +25,17 @@ class PolicyTests(TestCase):
     def test_benchmark_matches_committed_evidence(self):
         from pathlib import Path
         self.assertEqual(evaluate(), json.loads(Path("benchmark.json").read_text()))
+
+    def test_browser_import_is_versioned_and_invalid_replacement_preserves_state(self):
+        from pathlib import Path
+        library = BrowserLibrary()
+        loaded = json.loads(library.handle("import", Path("example-library.json").read_text(), ""))
+        self.assertEqual({"clauses": 3}, loaded)
+        old = json.loads(library.handle("search", "when do I return a borrowed hall key?", "2025-10-01"))
+        self.assertEqual("KEY.1", old["clause"])
+        self.assertIn("error", json.loads(library.handle("import", "{broken", "")))
+        new = json.loads(library.handle("search", "when do I return a borrowed hall key?", "2026-01-01"))
+        self.assertEqual("KEY.2", new["clause"])
 
     def test_real_http_contract(self):
         with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:

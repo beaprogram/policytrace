@@ -6,8 +6,8 @@
 <style>
 :root{font:100% system-ui;color:#14283d;background:#eef4f8}*{box-sizing:border-box}main{max-width:52rem;margin:auto;padding:3rem 1.25rem}header{background:#14283d;color:white;padding:2rem;border-radius:1rem}h1{font-size:clamp(2rem,7vw,3.9rem);margin:.2em 0}p{line-height:1.6}section,form{background:white;padding:1.4rem;border-radius:.8rem;margin-top:1rem;border:1px solid #cddbe4}label{display:block;font-weight:650}input,button{font:inherit;padding:.72rem;border-radius:.45rem;border:1px solid #55748a;min-height:2.8rem}input[type=search]{width:100%;margin:.45rem 0 1rem}input[type=date]{margin:.45rem .3rem .7rem 0}button{color:white;background:#08486b;cursor:pointer}button[data-query]{background:white;color:#08486b;margin:.16rem}.tag{font-weight:700;color:#07577b}blockquote{margin:1rem 0;border-left:4px solid #1b7e9f;padding:.4rem 1rem;line-height:1.65}:focus-visible{outline:3px solid #b24704;outline-offset:3px}[hidden]{display:none}
 </style>
-<main>
-<header><p>Community Centre · Policy Desk</p><h1>PolicyTrace</h1><p>Find the rule that applied on a specific date and read its source.</p></header>
+<main data-runtime="server">
+<header><p>Policy evidence search</p><h1>PolicyTrace</h1><p>Find the rule that applied on a specific date and read its source.</p></header>
 <form>
 <label for="q">Policy question</label>
 <input id="q" type="search" maxlength="300" minlength="4" placeholder="When do I submit my rail fare claim?" required>
@@ -15,6 +15,15 @@
 <input id="on" type="date" value="2025-02-01" required>
 <button>Find policy</button>
 </form>
+<section aria-labelledby="library-heading" id="library" hidden>
+<h2 id="library-heading">Policy library</h2>
+<p>Review the example policies or open a versioned JSON library from your computer. Searches and imported clauses stay in this tab.</p>
+<label for="import">Open a policy library</label>
+<input id="import" type="file" accept=".json,application/json">
+<p><a href="example-library.json" download>Download an example library</a></p>
+<button id="reset" type="button">Use example policies</button>
+<p id="library-status" role="status">Using the community centre example.</p>
+</section>
 <section aria-labelledby="examples"><h2 id="examples">Try a question</h2>
 <button type="button" data-query="When do I submit my rail fare claim?">Rail fare claim</button>
 <button type="button" data-query="How long can I keep a borrowed laptop?">Borrowed laptop</button>
@@ -28,6 +37,66 @@
 <script>
 const byId = id => document.getElementById(id);
 const form = document.querySelector('form');
+const useBrowser = document.querySelector('main').dataset.runtime === 'browser';
+const pending = new Map();
+let engine, sequence = 0;
+if (useBrowser) {
+  byId('library').hidden = false;
+  engine = new Worker('worker.js');
+  engine.addEventListener('message', event => {
+    const request = pending.get(event.data.id);
+    if (!request) return;
+    clearTimeout(request.timeout);
+    pending.delete(event.data.id);
+    if (event.data.result.error) request.reject(new Error(event.data.result.error));
+    else request.resolve(event.data.result);
+  });
+  engine.addEventListener('error', () => {
+    for (const request of pending.values()) {
+      clearTimeout(request.timeout);
+      request.reject(new Error('The policy library could not start. Reload the page to retry.'));
+    }
+    pending.clear();
+  });
+}
+function work(action, first = '', second = '') {
+  return new Promise((resolve, reject) => {
+    const id = ++sequence;
+    const timeout = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error('The policy library took too long to respond. Reload the page to retry.'));
+    }, 45000);
+    pending.set(id, {resolve, reject, timeout});
+    engine.postMessage({id, action, first, second});
+  });
+}
+async function changeLibrary(action, data) {
+  const notice = byId('library-status');
+  notice.textContent = 'Opening policy library…';
+  try {
+    const result = await work(action, data);
+    document.querySelector('#examples').parentElement.hidden = action === 'import';
+    byId('source').hidden = byId('details').hidden = true;
+    byId('status').textContent = 'Enter a question to search this library.';
+    notice.textContent = action === 'import'
+      ? 'Library ready. Loaded '+result.clauses+' versioned clauses.'
+      : 'Using the community centre example.';
+  } catch (error) {
+    notice.textContent = error.message;
+  }
+}
+byId('import').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 128000) {
+    byId('library-status').textContent = 'The library must be at most 128 KB.';
+  } else {
+    try { await changeLibrary('import', await file.text()); }
+    catch { byId('library-status').textContent = 'The selected file could not be read.'; }
+  }
+  event.target.value = '';
+});
+byId('reset').addEventListener('click', () => changeLibrary('reset'));
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const button = form.querySelector('button');
@@ -38,10 +107,17 @@ form.addEventListener('submit', async event => {
   status.textContent = 'Searching the policy library…';
   source.hidden = details.hidden = true;
   try {
-    const search = new URLSearchParams({ q: byId('q').value, on: byId('on').value });
-    const response = await fetch('/api/search?' + search);
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error);
+    const question = byId('q').value;
+    const date = byId('on').value;
+    let result;
+    if (useBrowser) {
+      result = await work('search', question, date);
+    } else {
+      const search = new URLSearchParams({ q: question, on: date });
+      const response = await fetch('/api/search?' + search);
+      result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+    }
     if (result.state === 'abstained') { status.textContent = result.reason; return; }
     status.textContent = 'Found clause ' + result.clause + ' for ' + result.on;
     source.textContent = result.excerpt;

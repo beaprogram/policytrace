@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 from collections import Counter
 from math import log
+import json
 import re
 
 
@@ -52,16 +53,16 @@ def tokens(value):
     return [word for word in re.findall(r"[a-z]+", value.lower()) if word not in STOP]
 
 
-def active_clauses(on):
+def active_clauses(on, corpus=CORPUS):
     current = {}
-    for clause in CORPUS:
+    for clause in corpus:
         if clause.effective <= on and (clause.topic not in current or current[clause.topic].effective < clause.effective):
             current[clause.topic] = clause
     return list(current.values())
 
 
-def rank(question, on, strategy="context"):
-    clauses = active_clauses(on)
+def rank(question, on, strategy="context", corpus=CORPUS, aliases=ALIASES):
+    clauses = active_clauses(on, corpus)
     query = set(tokens(question))
     documents = [Counter(tokens(clause.body)) for clause in clauses]
     frequencies = Counter(word for document in documents for word in document)
@@ -78,15 +79,15 @@ def rank(question, on, strategy="context"):
                 / (document[word] + 1.2 * (0.25 + 0.75 * sum(document.values()) / average_length))
                 for word in overlap
             )
-        matched = sorted(query & set(ALIASES[row.topic].split()))
+        matched = sorted(query & set(aliases.get(row.topic, '').split()))
         if strategy == "context":
             score = score * 0.55 + 1.5 * len(matched)
         scores.append((score, sorted(overlap | set(matched) if strategy == "context" else overlap), row))
     return sorted(scores, key=lambda scored: (-scored[0], scored[2].id))
 
 
-def answer(question, on, strategy="context"):
-    rows = rank(question, on, strategy)
+def answer(question, on, strategy="context", corpus=CORPUS, aliases=ALIASES):
+    rows = rank(question, on, strategy, corpus, aliases)
     if not rows:
         return {"state": "abstained", "reason": "No policy was effective on that date.", "on": on.isoformat()}
     score, matches, chosen = rows[0]
@@ -97,3 +98,65 @@ def answer(question, on, strategy="context"):
                 "margin": round(margin, 3), "candidates": [row.id for _, _, row in rows[:2]]}
     return {"state": "cited", "on": on.isoformat(), "clause": chosen.id, "effective": chosen.effective.isoformat(),
             "excerpt": chosen.body, "score": round(score, 3), "margin": round(margin, 3), "matched_terms": matches}
+
+
+def load_library(raw):
+    if len(raw.encode("utf-8")) > 128_000:
+        raise ValueError("The library must be at most 128 KB.")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as error:
+        raise ValueError("Choose a valid JSON library.") from error
+    if not isinstance(data, dict) or not isinstance(data.get("clauses"), list) or not 1 <= len(data["clauses"]) <= 150:
+        raise ValueError("A library needs 1–150 clauses.")
+    clauses, ids, versions = [], set(), set()
+    for row in data["clauses"]:
+        if not isinstance(row, dict) or not all(isinstance(row.get(k), str) for k in ("id", "topic", "effective", "body")):
+            raise ValueError("Each clause needs a text ID, topic, effective date and body.")
+        key, topic, body = row["id"], row["topic"], row["body"].strip()
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,32}", key) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,31}", topic):
+            raise ValueError("A clause ID or topic uses unsupported characters.")
+        try:
+            effective = date.fromisoformat(row["effective"])
+        except ValueError as error:
+            raise ValueError("Use ISO effective dates, for example 2025-07-01.") from error
+        if not 10 <= len(body) <= 2400 or key in ids or (topic, effective) in versions:
+            raise ValueError("Check clause length, duplicate IDs, or repeated dates within a topic.")
+        ids.add(key)
+        versions.add((topic, effective))
+        clauses.append(Clause(key, topic, effective, body))
+    aliases = data.get("aliases", {})
+    if not isinstance(aliases, dict) or any(
+        topic not in {row.topic for row in clauses} or not isinstance(value, str) or len(value) > 320
+        for topic, value in aliases.items()
+    ):
+        raise ValueError("Aliases must map a known topic to space-separated terms.")
+    return tuple(clauses), aliases
+
+
+class BrowserLibrary:
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.corpus, self.aliases = CORPUS, ALIASES
+
+    def handle(self, action, first, second):
+        try:
+            if action == "import":
+                self.corpus, self.aliases = load_library(first)
+                result = {"clauses": len(self.corpus)}
+            elif action == "reset":
+                self.reset()
+                result = {"clauses": len(self.corpus)}
+            elif action == "search":
+                if not 4 <= len(first.strip()) <= 300:
+                    raise ValueError("Provide a question of 4–300 characters and a valid date.")
+                on = date.fromisoformat(second)
+                strategy = "context" if self.aliases else "literal"
+                result = answer(first, on, strategy, self.corpus, self.aliases)
+            else:
+                raise ValueError("Unknown request.")
+        except ValueError as error:
+            result = {"error": str(error)}
+        return json.dumps(result)

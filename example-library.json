@@ -1,0 +1,11 @@
+{
+  "clauses": [
+    {"id":"KEY.1", "topic":"keys", "effective":"2025-01-01", "body":"A borrowed community hall key must be returned to the service desk within three days after the event."},
+    {"id":"KEY.2", "topic":"keys", "effective":"2026-01-01", "body":"A borrowed community hall key must be returned to the service desk within five days after the event."},
+    {"id":"HALL.1", "topic":"venue", "effective":"2025-01-01", "body":"The community hall can seat 30 guests with its standard furniture layout and reserved exits."}
+  ],
+  "aliases": {
+    "keys":"key keys checkout return borrowed desk",
+    "venue":"venue seating seat capacity guests layout"
+  }
+}

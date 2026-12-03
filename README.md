@@ -4,7 +4,13 @@
 
 A citation-first natural language search tool for a fictional community centre. Enter a question and the date of the activity. PolicyTrace selects the version effective on that date, returns the original clause with matched terms, or abstains when the evidence is weak or ambiguous.
 
-## Run the demo
+## Use PolicyTrace online
+
+[Open the public application](https://beaprogram.github.io/policytrace/). The hosted edition runs the same Python ranker inside a WebAssembly worker. It can search the example policy corpus or a local JSON file with your own clauses and effective dates. The file stays in the browser. Download the in-app example to get the format.
+
+The site bundles the pinned [Pyodide 0.29.1 runtime and source release](https://github.com/pyodide/pyodide/releases/tag/0.29.1) with its license.
+
+## Run the HTTP edition locally
 
 Requires Python 3.11 or later. Run `python3 app.py` and open [the local evidence desk](http://127.0.0.1:8761).
 
