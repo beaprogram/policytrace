@@ -1,0 +1,605 @@
+{
+  "literal": {
+    "cases": 32,
+    "correct": 27,
+    "precision_when_cited": 1.0,
+    "incorrect_citations": 0,
+    "abstentions": 13,
+    "case_results": [
+      {
+        "question": "When do I submit my rail fare claim?",
+        "on": "2025-02-01",
+        "expected": "TR-01.1",
+        "actual": null
+      },
+      {
+        "question": "Deadline for submitting a train ticket reimbursement claim",
+        "on": "2025-07-01",
+        "expected": "TR-01.2",
+        "actual": "TR-01.2"
+      },
+      {
+        "question": "Do railway tickets and transit fare require a receipt?",
+        "on": "2025-09-04",
+        "expected": "TR-01.2",
+        "actual": null
+      },
+      {
+        "question": "How long can I keep a borrowed laptop?",
+        "on": "2025-03-31",
+        "expected": "EQ-02.1",
+        "actual": null
+      },
+      {
+        "question": "What is the computer loan checkout extension rule?",
+        "on": "2025-04-01",
+        "expected": "EQ-02.2",
+        "actual": null
+      },
+      {
+        "question": "How many days for a borrowed notebook computer?",
+        "on": "2025-10-01",
+        "expected": "EQ-02.2",
+        "actual": "EQ-02.2"
+      },
+      {
+        "question": "What is the meal reimbursement maximum for volunteers?",
+        "on": "2025-10-30",
+        "expected": "FO-03.1",
+        "actual": "FO-03.1"
+      },
+      {
+        "question": "What is the dinner allowance for evening volunteers?",
+        "on": "2026-01-01",
+        "expected": "FO-03.2",
+        "actual": "FO-03.2"
+      },
+      {
+        "question": "Do I need an itemized restaurant receipt for supper?",
+        "on": "2026-03-15",
+        "expected": "FO-03.2",
+        "actual": "FO-03.2"
+      },
+      {
+        "question": "Can I cancel a meeting room booking without a fee?",
+        "on": "2025-08-15",
+        "expected": "CA-04.1",
+        "actual": "CA-04.1"
+      },
+      {
+        "question": "How much notice is needed to withdraw a room reservation without a cancellation fee?",
+        "on": "2025-09-01",
+        "expected": "CA-04.2",
+        "actual": "CA-04.2"
+      },
+      {
+        "question": "How do I drop a room reservation before the start?",
+        "on": "2025-11-15",
+        "expected": "CA-04.2",
+        "actual": "CA-04.2"
+      },
+      {
+        "question": "Do identifiable photos on the event website need written consent?",
+        "on": "2025-02-01",
+        "expected": "PH-05.1",
+        "actual": "PH-05.1"
+      },
+      {
+        "question": "How long do organizers keep consent to publish event pictures?",
+        "on": "2026-01-01",
+        "expected": "PH-05.2",
+        "actual": "PH-05.2"
+      },
+      {
+        "question": "Do public website images require a photography release?",
+        "on": "2026-02-01",
+        "expected": "PH-05.2",
+        "actual": "PH-05.2"
+      },
+      {
+        "question": "How long are unclaimed locker items kept?",
+        "on": "2025-04-30",
+        "expected": "ST-06.1",
+        "actual": "ST-06.1"
+      },
+      {
+        "question": "What prior notice is needed before disposing of unclaimed storage locker items?",
+        "on": "2025-05-01",
+        "expected": "ST-06.2",
+        "actual": "ST-06.2"
+      },
+      {
+        "question": "How long do we retain lost belongings from lockers?",
+        "on": "2025-11-01",
+        "expected": "ST-06.2",
+        "actual": null
+      },
+      {
+        "question": "How soon must an interpreter request reach the accessibility coordinator?",
+        "on": "2025-02-28",
+        "expected": "AC-07.1",
+        "actual": "AC-07.1"
+      },
+      {
+        "question": "How many business days to request a language interpreter?",
+        "on": "2025-03-01",
+        "expected": "AC-07.2",
+        "actual": "AC-07.2"
+      },
+      {
+        "question": "Who requests translation or interpretation for an event venue?",
+        "on": "2025-11-01",
+        "expected": "AC-07.2",
+        "actual": "AC-07.2"
+      },
+      {
+        "question": "What is the maximum community microgrant award?",
+        "on": "2025-09-30",
+        "expected": "FU-08.1",
+        "actual": "FU-08.1"
+      },
+      {
+        "question": "How much subsidy can a project microgrant budget spend?",
+        "on": "2025-10-01",
+        "expected": "FU-08.2",
+        "actual": "FU-08.2"
+      },
+      {
+        "question": "How long are grant invoices kept after the final report?",
+        "on": "2025-11-01",
+        "expected": "FU-08.2",
+        "actual": "FU-08.2"
+      },
+      {
+        "question": "Where should a resident apply for a passport?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What are the payroll tax rates?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "travel laptop",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "Can I charge a fee or submit a claim?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "When do I submit my rail fare claim?",
+        "on": "2023-12-31",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What should we do at the event?",
+        "on": "2026-02-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What is the maximum?",
+        "on": "2026-03-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "Can I get reimbursement?",
+        "on": "2026-04-01",
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  "bm25": {
+    "cases": 32,
+    "correct": 27,
+    "precision_when_cited": 0.9524,
+    "incorrect_citations": 1,
+    "abstentions": 11,
+    "case_results": [
+      {
+        "question": "When do I submit my rail fare claim?",
+        "on": "2025-02-01",
+        "expected": "TR-01.1",
+        "actual": null
+      },
+      {
+        "question": "Deadline for submitting a train ticket reimbursement claim",
+        "on": "2025-07-01",
+        "expected": "TR-01.2",
+        "actual": "TR-01.2"
+      },
+      {
+        "question": "Do railway tickets and transit fare require a receipt?",
+        "on": "2025-09-04",
+        "expected": "TR-01.2",
+        "actual": null
+      },
+      {
+        "question": "How long can I keep a borrowed laptop?",
+        "on": "2025-03-31",
+        "expected": "EQ-02.1",
+        "actual": null
+      },
+      {
+        "question": "What is the computer loan checkout extension rule?",
+        "on": "2025-04-01",
+        "expected": "EQ-02.2",
+        "actual": "EQ-02.2"
+      },
+      {
+        "question": "How many days for a borrowed notebook computer?",
+        "on": "2025-10-01",
+        "expected": "EQ-02.2",
+        "actual": "EQ-02.2"
+      },
+      {
+        "question": "What is the meal reimbursement maximum for volunteers?",
+        "on": "2025-10-30",
+        "expected": "FO-03.1",
+        "actual": "FO-03.1"
+      },
+      {
+        "question": "What is the dinner allowance for evening volunteers?",
+        "on": "2026-01-01",
+        "expected": "FO-03.2",
+        "actual": "FO-03.2"
+      },
+      {
+        "question": "Do I need an itemized restaurant receipt for supper?",
+        "on": "2026-03-15",
+        "expected": "FO-03.2",
+        "actual": "FO-03.2"
+      },
+      {
+        "question": "Can I cancel a meeting room booking without a fee?",
+        "on": "2025-08-15",
+        "expected": "CA-04.1",
+        "actual": "CA-04.1"
+      },
+      {
+        "question": "How much notice is needed to withdraw a room reservation without a cancellation fee?",
+        "on": "2025-09-01",
+        "expected": "CA-04.2",
+        "actual": "CA-04.2"
+      },
+      {
+        "question": "How do I drop a room reservation before the start?",
+        "on": "2025-11-15",
+        "expected": "CA-04.2",
+        "actual": "CA-04.2"
+      },
+      {
+        "question": "Do identifiable photos on the event website need written consent?",
+        "on": "2025-02-01",
+        "expected": "PH-05.1",
+        "actual": "PH-05.1"
+      },
+      {
+        "question": "How long do organizers keep consent to publish event pictures?",
+        "on": "2026-01-01",
+        "expected": "PH-05.2",
+        "actual": "PH-05.2"
+      },
+      {
+        "question": "Do public website images require a photography release?",
+        "on": "2026-02-01",
+        "expected": "PH-05.2",
+        "actual": "PH-05.2"
+      },
+      {
+        "question": "How long are unclaimed locker items kept?",
+        "on": "2025-04-30",
+        "expected": "ST-06.1",
+        "actual": "ST-06.1"
+      },
+      {
+        "question": "What prior notice is needed before disposing of unclaimed storage locker items?",
+        "on": "2025-05-01",
+        "expected": "ST-06.2",
+        "actual": "ST-06.2"
+      },
+      {
+        "question": "How long do we retain lost belongings from lockers?",
+        "on": "2025-11-01",
+        "expected": "ST-06.2",
+        "actual": null
+      },
+      {
+        "question": "How soon must an interpreter request reach the accessibility coordinator?",
+        "on": "2025-02-28",
+        "expected": "AC-07.1",
+        "actual": "AC-07.1"
+      },
+      {
+        "question": "How many business days to request a language interpreter?",
+        "on": "2025-03-01",
+        "expected": "AC-07.2",
+        "actual": "AC-07.2"
+      },
+      {
+        "question": "Who requests translation or interpretation for an event venue?",
+        "on": "2025-11-01",
+        "expected": "AC-07.2",
+        "actual": "AC-07.2"
+      },
+      {
+        "question": "What is the maximum community microgrant award?",
+        "on": "2025-09-30",
+        "expected": "FU-08.1",
+        "actual": "FU-08.1"
+      },
+      {
+        "question": "How much subsidy can a project microgrant budget spend?",
+        "on": "2025-10-01",
+        "expected": "FU-08.2",
+        "actual": "FU-08.2"
+      },
+      {
+        "question": "How long are grant invoices kept after the final report?",
+        "on": "2025-11-01",
+        "expected": "FU-08.2",
+        "actual": "FU-08.2"
+      },
+      {
+        "question": "Where should a resident apply for a passport?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What are the payroll tax rates?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "travel laptop",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "Can I charge a fee or submit a claim?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": "CA-04.2"
+      },
+      {
+        "question": "When do I submit my rail fare claim?",
+        "on": "2023-12-31",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What should we do at the event?",
+        "on": "2026-02-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What is the maximum?",
+        "on": "2026-03-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "Can I get reimbursement?",
+        "on": "2026-04-01",
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  "context": {
+    "cases": 32,
+    "correct": 32,
+    "precision_when_cited": 1.0,
+    "incorrect_citations": 0,
+    "abstentions": 8,
+    "case_results": [
+      {
+        "question": "When do I submit my rail fare claim?",
+        "on": "2025-02-01",
+        "expected": "TR-01.1",
+        "actual": "TR-01.1"
+      },
+      {
+        "question": "Deadline for submitting a train ticket reimbursement claim",
+        "on": "2025-07-01",
+        "expected": "TR-01.2",
+        "actual": "TR-01.2"
+      },
+      {
+        "question": "Do railway tickets and transit fare require a receipt?",
+        "on": "2025-09-04",
+        "expected": "TR-01.2",
+        "actual": "TR-01.2"
+      },
+      {
+        "question": "How long can I keep a borrowed laptop?",
+        "on": "2025-03-31",
+        "expected": "EQ-02.1",
+        "actual": "EQ-02.1"
+      },
+      {
+        "question": "What is the computer loan checkout extension rule?",
+        "on": "2025-04-01",
+        "expected": "EQ-02.2",
+        "actual": "EQ-02.2"
+      },
+      {
+        "question": "How many days for a borrowed notebook computer?",
+        "on": "2025-10-01",
+        "expected": "EQ-02.2",
+        "actual": "EQ-02.2"
+      },
+      {
+        "question": "What is the meal reimbursement maximum for volunteers?",
+        "on": "2025-10-30",
+        "expected": "FO-03.1",
+        "actual": "FO-03.1"
+      },
+      {
+        "question": "What is the dinner allowance for evening volunteers?",
+        "on": "2026-01-01",
+        "expected": "FO-03.2",
+        "actual": "FO-03.2"
+      },
+      {
+        "question": "Do I need an itemized restaurant receipt for supper?",
+        "on": "2026-03-15",
+        "expected": "FO-03.2",
+        "actual": "FO-03.2"
+      },
+      {
+        "question": "Can I cancel a meeting room booking without a fee?",
+        "on": "2025-08-15",
+        "expected": "CA-04.1",
+        "actual": "CA-04.1"
+      },
+      {
+        "question": "How much notice is needed to withdraw a room reservation without a cancellation fee?",
+        "on": "2025-09-01",
+        "expected": "CA-04.2",
+        "actual": "CA-04.2"
+      },
+      {
+        "question": "How do I drop a room reservation before the start?",
+        "on": "2025-11-15",
+        "expected": "CA-04.2",
+        "actual": "CA-04.2"
+      },
+      {
+        "question": "Do identifiable photos on the event website need written consent?",
+        "on": "2025-02-01",
+        "expected": "PH-05.1",
+        "actual": "PH-05.1"
+      },
+      {
+        "question": "How long do organizers keep consent to publish event pictures?",
+        "on": "2026-01-01",
+        "expected": "PH-05.2",
+        "actual": "PH-05.2"
+      },
+      {
+        "question": "Do public website images require a photography release?",
+        "on": "2026-02-01",
+        "expected": "PH-05.2",
+        "actual": "PH-05.2"
+      },
+      {
+        "question": "How long are unclaimed locker items kept?",
+        "on": "2025-04-30",
+        "expected": "ST-06.1",
+        "actual": "ST-06.1"
+      },
+      {
+        "question": "What prior notice is needed before disposing of unclaimed storage locker items?",
+        "on": "2025-05-01",
+        "expected": "ST-06.2",
+        "actual": "ST-06.2"
+      },
+      {
+        "question": "How long do we retain lost belongings from lockers?",
+        "on": "2025-11-01",
+        "expected": "ST-06.2",
+        "actual": "ST-06.2"
+      },
+      {
+        "question": "How soon must an interpreter request reach the accessibility coordinator?",
+        "on": "2025-02-28",
+        "expected": "AC-07.1",
+        "actual": "AC-07.1"
+      },
+      {
+        "question": "How many business days to request a language interpreter?",
+        "on": "2025-03-01",
+        "expected": "AC-07.2",
+        "actual": "AC-07.2"
+      },
+      {
+        "question": "Who requests translation or interpretation for an event venue?",
+        "on": "2025-11-01",
+        "expected": "AC-07.2",
+        "actual": "AC-07.2"
+      },
+      {
+        "question": "What is the maximum community microgrant award?",
+        "on": "2025-09-30",
+        "expected": "FU-08.1",
+        "actual": "FU-08.1"
+      },
+      {
+        "question": "How much subsidy can a project microgrant budget spend?",
+        "on": "2025-10-01",
+        "expected": "FU-08.2",
+        "actual": "FU-08.2"
+      },
+      {
+        "question": "How long are grant invoices kept after the final report?",
+        "on": "2025-11-01",
+        "expected": "FU-08.2",
+        "actual": "FU-08.2"
+      },
+      {
+        "question": "Where should a resident apply for a passport?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What are the payroll tax rates?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "travel laptop",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "Can I charge a fee or submit a claim?",
+        "on": "2025-10-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "When do I submit my rail fare claim?",
+        "on": "2023-12-31",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What should we do at the event?",
+        "on": "2026-02-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "What is the maximum?",
+        "on": "2026-03-01",
+        "expected": null,
+        "actual": null
+      },
+      {
+        "question": "Can I get reimbursement?",
+        "on": "2026-04-01",
+        "expected": null,
+        "actual": null
+      }
+    ]
+  }
+}
